@@ -1,4 +1,4 @@
-import { h } from "../js/mite.min.js";
+import { h } from "../js/mite.core.min.js";
 
 export const Todo = ({state,update}) => {
 

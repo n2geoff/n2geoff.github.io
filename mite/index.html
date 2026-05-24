@@ -16,7 +16,7 @@
         <div id="app"></div>
     </main>
     <script type="module">
-        import { h,mount,} from './js/mite.min.js';
+        import { h,route} from './js/mite.core.min.js';
         import {TranspilerTool} from './pages/ConverterPage.js';
         import {Counter} from "./components/Counter.js";
         import {Todo} from "./components/Todo.js";
@@ -127,7 +127,7 @@
             todos: []
         };
 
-        mount('#app',{routes, state});
+        route('#app',routes, state);
     </script>
 </body>
 </html>

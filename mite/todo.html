@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Template</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.sand.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/feather-icons-css/css/feather.min.css">
+</head>
+
+<body>
+    <main class="container">
+        <div id="app"></div>
+    </main>
+    <script type="module">
+        import {h,mount} from "../js/mite.core.min.js";
+
+        const Counter = ({state, update}) =>  {
+            return h('div', { class: 'container' }, [
+                h('h2', {}, `Count: ${state.count}`),
+                h('div', { class: 'grid' },
+                    h('button', { onclick: () => update({ count: state.count + 1 }) }, '+1'),
+                    h('button', {
+                    class: 'secondary',
+                    onclick: () => update({ count: state.count - 1 })
+                    }, '-1')
+                )
+            ]);
+        }
+
+        mount('#app', Counter, { count: 0 });
+    </script>
+</body>
+
+</html>

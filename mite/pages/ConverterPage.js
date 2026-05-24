@@ -1,4 +1,4 @@
-import {h} from "../js/mite.min.js";
+import {h} from "../js/mite.core.min.js";
 import { htmlToH } from "../js/converter.js";
 
 export const TranspilerTool = ({state,update}) => {
