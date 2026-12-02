@@ -1,0 +1,26 @@
+@import url(/stylelite/css/stylelite.min.css);
+
+/*:root {
+    --theme: #5499C7;
+}*/
+
+body {
+    min-height: 100vh;
+}
+
+h4 {color: var(--primary)}
+
+.card {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    text-decoration: none; color: var(--forground)
+}
+.card footer {
+    border: 1px solid var(--dark);
+    color: var(--default)
+}
+.card:hover {
+    background: var(--foreground);
+    color: var(--background);
+    border: 2px solid var(--primary)
+}

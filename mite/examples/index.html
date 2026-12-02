@@ -13,10 +13,10 @@
     <main class="container">
         <nav>
             <ul>
-                <li><strong>Examples</strong></li>
+                <li><strong>Mite Examples</strong></li>
             </ul>
             <ul>
-                <li><a href="/examples">Home</a></li>
+                <li><a href="/">Home</a></li>
                 <li><a href="#/counter">Counter</a></li>
                 <li><a href="#/todo">Todo</a></li>
             </ul>
@@ -24,9 +24,9 @@
         <div id="app"></div>
     </main>
     <script type="module">
-        import { h,route } from "./js/mite.core.min.js";
-        import { Counter } from "./components/Counter.js";
-        import { Todo } from "./components/Todo.js";
+        import { h,route } from "/mite/js/mite.core.min.js";
+        import { Counter } from "/mite/components/Counter.js";
+        import { Todo } from "/mite/components/Todo.js";
 
         function App(state, update) {
             return h("section", {class: "grid"}, [

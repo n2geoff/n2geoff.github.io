@@ -5,16 +5,74 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects</title>
-    <link rel="stylesheet" href="css/grayscale.min.css">
+    <link rel="stylesheet" href="/_assets/css/main.css">
 </head>
 <body>
-    <main>
-        <h1>Projects</h1>
-        <hr>
-        <div class="grid">
-            <div><a href="/mite">Mite JS</a></div>
-            <div><a href="/grayscale">Grayscale CSS</a></div>
-        </div>
-    </main>
+    <div id="nav"></div>
+    <div id="page"></div>
+    <script type="module">
+        import {h, mount} from "/mite/js/mite.core.min.js";
+        import {projects} from "/_assets/data/data.js";
+        import {Header, Footer} from "/_assets/js/UI.js";
+
+        function Projects({ state }) {
+            const projects = state?.projects || [];
+
+            // Pad to next multiple of 3
+            const remainder = projects.length % 3;
+            const padding = remainder === 0 ? 0 : 3 - remainder;
+
+            const items = [
+                ...projects,
+                ...Array.from({ length: padding }, () => null),
+            ];
+
+            // Chunk into rows of 3
+            const rows = [];
+            for (let i = 0; i < items.length; i += 3) {
+                rows.push(items.slice(i, i + 3));
+            }
+
+            return h("section", {}, [
+                rows.map((row, r) =>
+                    h("div", { key: r, class: "grid", style: "margin-bottom: 1em" }, [
+                        row.map((p, i) =>
+                            p
+                                ? h("a", { key: p.link, href: `${p.link}`, class: "card border" }, [
+                                      h("header", {}, [h("h4", {}, `${p.name}`)]),
+                                      h("main", `${p.description}`),
+                                      h("footer", {class: "grid"}, [
+                                          h("div", "Status: "),
+                                          h("div"),
+                                          h("em", {}, `${p.status ?? "Current"}`)
+                                      ])
+                                  ])
+                                : h("div", { key: `empty-${r}-${i}`, class: "card border placeholder" })
+                        ),
+                    ])
+                ),
+            ]);
+        }
+
+        function Landing({state}) {
+            return h("section", [
+                h("h1", {}, "Projects"),
+                h("hr"),
+                h("div", {html: "Projects for the Core Web Minimalists"}),
+                h("hr"),
+                Projects({state})
+            ])
+        }
+
+        function App({state}) {
+            return h("main", {class: "flex"}, [
+                Landing({state}),
+                Footer()
+            ])
+        }
+
+        mount("#nav", Header);
+        mount("#page", App, {projects});
+    </script>
 </body>
 </html>

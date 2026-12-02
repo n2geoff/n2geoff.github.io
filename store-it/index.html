@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Store It - Consistant Web Storage API Library</title>
+	<link rel="stylesheet" href="/_assets/css/main.css">
+</head>
+<body>
+    <div id="nav"></div>
+    <div id="page"></div>
+    <script type="module">
+        import {h, mount} from "/mite/js/mite.core.min.js";
+        import {Header} from "/_assets/js/UI.js";
+        import {projects} from "/_assets/data/data.js";
+
+        function NoContent({state}) {
+
+            const project = state?.project || {};
+
+            return h("section", [
+                h("div", {style: "display: flex; justify-content: center"}, [
+                    h("div", {}, [
+                        h("h1", {}, "No Additional Content"),
+                        h("em", {html: `See <a href='${project?.src ?? "https://github.com/n2geoff?tab=repositories"} target='_NEW'>Project Source Repository</a> for more information`}),
+                    ]),
+                ])
+            ]);
+        }
+
+        function App({state}) {
+
+            const project = state?.project || {};
+
+            return h("main", {}, [
+                h("section", [
+                    h("h1", {}, [
+                        h("a", {href: `${project.src ?? "https://github.com/n2geoff?tab=repositories"}`, style: "text-decoration: none"}, [
+                            h("i", {class: "ft-external-link", }),
+                            h("span", {style: "vertical-align: middle; color: var(--foreground)"},  ` ${project?.name ?? "Not Found"}`)
+                        ]),
+                    ]),
+                    h("hr"),
+                    h("div", {html: `${project?.description ?? "The page your looking for does not seem to exist. <a href='/'>Return Home</a>"}`}),
+                    h("hr"),
+                    h("section", [
+                        NoContent({state})
+                    ])
+                ])
+            ])
+        }
+
+        mount("#nav", Header);
+        mount("#page", App, {
+            project: projects.find((p) => p.name === "Store It"),
+            theme: "dark"
+        });
+    </script>
+</body>
+</html>

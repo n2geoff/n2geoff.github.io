@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Record It - Simple Object Collection Library</title>
+	<link rel="stylesheet" href="/_assets/css/main.css">
+</head>
+<body>
+    <div id="nav"></div>
+    <div id="page"></div>
+    <script type="module">
+        import {h, mount} from "/mite/js/mite.core.min.js";
+        import {Header} from "/_assets/js/UI.js";
+        import {projects} from "/_assets/data/data.js";
+
+        function App({state}) {
+
+            const project = state.projects.find((p) => p.name === "Record It");
+
+            return h("main", {}, [
+                h("section", [
+                    h("h1", {}, `${project?.name ?? "Not Found"}`),
+                    h("hr"),
+                    h("div", {html: `${project?.description ?? "The page your looking for does not seem to exist. <a href='/'>Return Home</a>"}`}),
+                    h("hr"),
+                    h("section")
+                ])
+            ])
+        }
+
+        mount("#nav", Header);
+        mount("#page", App, {projects})
+    </script>
+</body>
+</html>
