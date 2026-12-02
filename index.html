@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects</title>
     <base href="">
-    <link rel="stylesheet" href="./_assets/css/main.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
     <link rel="stylesheet" href="/css/test.css">
 </head>
 <body>
@@ -14,8 +14,8 @@
     <div id="page"></div>
     <script type="module">
         import {h, mount} from "./mite/js/mite.core.min.js";
-        import {projects} from "./_assets/data/data.js";
-        import {Header, Footer} from "./_assets/js/UI.js";
+        import {projects} from "./assets/data/data.js";
+        import {Header, Footer} from "./assets/js/UI.js";
 
         function Projects({ state }) {
             const projects = state?.projects || [];
