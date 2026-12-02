@@ -5,16 +5,16 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Projects</title>
-    <base href="/n2geoff.github.io/">
-    <link rel="stylesheet" href="/_assets/css/main.css">
+    <base href="/">
+    <link rel="stylesheet" href="_assets/css/main.css">
 </head>
 <body>
     <div id="nav"></div>
     <div id="page"></div>
     <script type="module">
-        import {h, mount} from "/mite/js/mite.core.min.js";
-        import {projects} from "/_assets/data/data.js";
-        import {Header, Footer} from "/_assets/js/UI.js";
+        import {h, mount} from "./mite/js/mite.core.min.js";
+        import {projects} from "./_assets/data/data.js";
+        import {Header, Footer} from "./_assets/js/UI.js";
 
         function Projects({ state }) {
             const projects = state?.projects || [];
