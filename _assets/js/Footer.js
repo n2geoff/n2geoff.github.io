@@ -1,4 +1,4 @@
-import { h } from "/mite/js/mite.core.min.js";
+import { h } from "../../mite/js/mite.core.min.js";
 
 export function Footer() {
     return h("footer",{style: "width: stretch"}, [

@@ -1,1 +1,1 @@
-export { projects } from "/_assets/data/projects.js";
+export { projects } from "./projects.js";
