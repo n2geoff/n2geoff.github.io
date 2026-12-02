@@ -1,7 +1,7 @@
 import { h } from "/mite/js/mite.core.min.js";
 
 export function Footer() {
-    return h("footer",{style: "position: fixed; bottom: 0; width: stretch"}, [
+    return h("footer",{style: "width: stretch"}, [
         h("nav", {}, [
             h("ul", {}, []),
             h("ul", {}, [
